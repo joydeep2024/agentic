@@ -1,0 +1,43 @@
+{
+  "hash": "21c2b838",
+  "configHash": "3259ebf9",
+  "lockfileHash": "a04fd782",
+  "browserHash": "0fd9ed5f",
+  "optimized": {
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "cafc226f",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "ec09e755",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "2089c2ff",
+      "needsInterop": false
+    },
+    "zone.js": {
+      "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
+      "file": "zone__js.js",
+      "fileHash": "5d34c5d7",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-KOFLE54R": {
+      "file": "chunk-KOFLE54R.js"
+    },
+    "chunk-IXIZKBIS": {
+      "file": "chunk-IXIZKBIS.js"
+    },
+    "chunk-WDMUDEB6": {
+      "file": "chunk-WDMUDEB6.js"
+    }
+  }
+}

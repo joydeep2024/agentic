@@ -1,0 +1,40 @@
+<main class="chat-shell">
+  <header class="chat-header">
+    <h1>AG-UI + OpenAI Agent</h1>
+    @if (agUi.isStreaming()) {
+      <button type="button" class="stop-btn" (click)="agUi.stopStream()">Stop</button>
+    }
+  </header>
+
+  <section class="messages" aria-live="polite">
+    @for (msg of agUi.messages(); track msg.id) {
+      <article class="bubble" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+        <span class="role">{{ msg.role === 'user' ? 'You' : 'Agent' }}</span>
+        <p class="content">{{ msg.content }}</p>
+      </article>
+    } @empty {
+      <p class="empty">Send a prompt to start streaming from your Python AG-UI agent.</p>
+    }
+  </section>
+
+  @if (agUi.isStreaming()) {
+    <p class="thinking-status" role="status">Thinking…</p>
+  }
+
+  @if (agUi.error(); as err) {
+    <p class="error">{{ err }}</p>
+  }
+
+  <form class="composer" (submit)="onSubmit($event)">
+    <input
+      type="text"
+      name="prompt"
+      aria-label="Message"
+      placeholder="Ask the agent anything..."
+      [ngModel]="draft()"
+      (ngModelChange)="draft.set($event)"
+      [disabled]="agUi.isStreaming()"
+    />
+    <button type="submit" [disabled]="agUi.isStreaming() || !draft().trim()">Send</button>
+  </form>
+</main>
